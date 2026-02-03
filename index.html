@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Forever Birthday</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #020617;
+  color: white;
+  text-align: center;
+}
+
+/* Aurora */
+.aurora {
+  position: fixed;
+  top: -20%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(0,255,200,0.35), transparent 40%),
+    radial-gradient(circle at 70% 40%, rgba(120,0,255,0.35), transparent 45%),
+    radial-gradient(circle at 50% 70%, rgba(0,180,255,0.35), transparent 40%);
+  animation: auroraMove 20s ease-in-out infinite alternate;
+  z-index: -2;
+}
+
+@keyframes auroraMove {
+  0% { transform: translateX(-5%) translateY(0); }
+  100% { transform: translateX(5%) translateY(-5%); }
+}
+
+/* Snow */
+.snow {
+  position: fixed;
+  top: -10px;
+  width: 5px;
+  height: 5px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: snowFall linear infinite;
+}
+
+@keyframes snowFall {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(110vh); }
+}
+
+/* Card */
+.card {
+  position: relative;
+  margin-top: 40px;
+  background: rgba(255,255,255,0.92);
+  color: #333;
+  border-radius: 25px;
+  padding: 30px 25px;
+  display: inline-block;
+  max-width: 400px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  z-index: 1;
+  word-wrap: break-word;
+  text-align: center;
+}
+
+h2 {
+  color: #2b7cff;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.penguin {
+  font-size: 90px;
+  animation: wobble 2s infinite;
+}
+
+@keyframes wobble {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(3deg); }
+  50% { transform: rotate(0deg); }
+  75% { transform: rotate(-3deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.heart {
+  font-size: 50px;
+  color: red;
+  animation: beat 1s infinite;
+  margin-bottom: 10px;
+}
+
+@keyframes beat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+
+.from {
+  margin-top: 20px;
+  font-size: 16px;
+  color: #555;
+}
+
+.play-btn {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #ff4d88;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="aurora"></div>
+
+<audio id="bgMusic" autoplay loop>
+  <source src="I-wanna-be-your-eyes.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h2>My Boy 💙<br>Mahan</h2>
+
+  <div class="penguin">🐧</div>
+  <div class="heart">❤️</div>
+
+  <h1>Happy Birthday, My Love 🎉</h1>
+
+  <p>
+    Happy birthday to the best thing that ever happened to me.<br>
+    I love you deeply and romantically.<br>
+    I hope all your dreams turn into beautiful memories.<br>
+    Thank you for being you 💖
+  </p>
+
+  <div class="from">
+    July 2nd<br>
+    From: Sama 💌
+  </div>
+
+  <button class="play-btn" onclick="document.getElementById('bgMusic').play()">
+    ▶ Play Music
+  </button>
+</div>
+
+<script>
+const START_TIME = 46; // Music starts at second 46
+
+window.addEventListener("load", () => {
+  const music = document.getElementById("bgMusic");
+  music.volume = 0.6;
+
+  music.addEventListener("loadedmetadata", () => {
+    music.currentTime = START_TIME;
+  });
+
+  music.play().catch(() => {
+    document.body.addEventListener("click", () => {
+      music.currentTime = START_TIME;
+      music.play();
+    }, { once: true });
+  });
+
+  // Snow generation
+  for (let i = 0; i < 60; i++) {
+    let snow = document.createElement("div");
+    snow.className = "snow";
+    snow.style.left = Math.random() * window.innerWidth + "px";
+    snow.style.animationDuration = (5 + Math.random() * 10) + "s";
+    snow.style.opacity = Math.random();
+    snow.style.width = snow.style.height = (3 + Math.random() * 4) + "px";
+    document.body.appendChild(snow);
+  }
+});
+</script>
+
+</body>
+</html>
